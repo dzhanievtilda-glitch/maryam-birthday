@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000611">
+  <meta name="description" content="Приглашение на день рождения Maryam. 22 декабря 2026 года.">
+  <title>The Maryam’s Birthday</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/lithium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" type="module"></script>
+</head>
+<body>
+  <main class="invitation">
+    <header class="panel hero">
+      <img class="panel-photo hero-photo" src="assets/hero.webp" width="390" height="844" alt="" fetchpriority="high">
+      <span class="birthday-badge" aria-hidden="true"></span>
+      <h1 class="hero-title" lang="en">
+        <span class="hero-the">the</span>
+        <span class="hero-name display">Maryam’s</span>
+        <span class="hero-birthday">birthday</span>
+      </h1>
+    </header>
+
+    <section class="panel greeting" aria-labelledby="greeting-title">
+      <div class="greeting-text">
+        <h2 id="greeting-title" class="display section-title">дорогие друзья</h2>
+        <p>Буду рада видеть вас на моём дне рождения. Очень хочу разделить этот тёплый декабрьский вечер с близкими.</p>
+      </div>
+      <div class="date">
+        <img class="date-star" src="assets/date-star.webp" width="58" height="58" alt="">
+        <time class="date-value" datetime="2026-12-22" aria-label="22 декабря 2026 года">
+          <span class="date-day display" aria-hidden="true">22</span>
+          <span class="date-month" aria-hidden="true">Декабрь</span>
+          <span class="date-year display" aria-hidden="true">2026</span>
+        </time>
+      </div>
+    </section>
+
+    <section class="panel countdown" aria-labelledby="countdown-title">
+      <h2 id="countdown-title" class="display section-title" data-reveal>до торжества<br>осталось</h2>
+      <div class="clock" role="timer" aria-live="off" data-deadline="2026-12-22T20:00:00+05:00" data-reveal>
+        <div class="clock-unit"><span class="clock-number display" data-seconds="86400">00</span><span>дней</span></div>
+        <div class="clock-unit"><span class="clock-number display" data-seconds="3600">00</span><span>часа</span></div>
+        <div class="clock-unit"><span class="clock-number display" data-seconds="60">00</span><span>минуты</span></div>
+        <div class="clock-unit"><span class="clock-number display" data-seconds="1">00</span><span>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="panel programme" aria-labelledby="programme-title">
+      <img class="panel-photo" src="assets/programme.webp" width="390" height="843" alt="" decoding="async">
+      <div class="programme-content">
+        <h2 id="programme-title" class="display section-title" data-reveal>программа<br>вечера</h2>
+        <ol class="timeline">
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-content">
+              <time class="display" datetime="19:30">19:30</time>
+              <p>Сбор гостей</p>
+            </div>
+          </li>
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-content">
+              <time class="display" datetime="20:00">20:00</time>
+              <p>Начало торжества</p>
+              <p class="timeline-note">Выход ведущего, танцы и веселье.</p>
+            </div>
+          </li>
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-content">
+              <time class="display" datetime="22:00">22:00</time>
+              <p>Выход OG BUDA</p>
+            </div>
+          </li>
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-content">
+              <time class="display" datetime="22:40">22:40</time>
+              <p>Праздничный торт</p>
+            </div>
+          </li>
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-content">
+              <time class="display" datetime="23:00">23:00</time>
+              <p>DJ DPLX</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel rsvp" aria-labelledby="rsvp-title">
+      <div class="rsvp-copy" data-reveal>
+        <h2 id="rsvp-title" class="display section-title">Подтвердите<br>присутствие</h2>
+        <p>Сообщите, сможете ли вы разделить<br>этот вечер со мной</p>
+      </div>
+      <div id="guest-form">
+        <div class="name-field">
+          <label for="guest-name">Имя и фамилия</label>
+          <input id="guest-name" name="name" autocomplete="name" maxlength="100" disabled>
+        </div>
+        <fieldset class="attendance" disabled>
+          <legend>Сможете ли вы присутствовать?</legend>
+          <div class="attendance-options">
+            <label class="attendance-option">
+              <input type="radio" name="attendance" value="yes" checked>
+              <span>Я приду</span>
+            </label>
+            <label class="attendance-option">
+              <input type="radio" name="attendance" value="no">
+              <span>Не получится прийти</span>
+            </label>
+          </div>
+        </fieldset>
+        <button type="button" class="display submit" disabled>отправить</button>
+        <p class="rsvp-status">Форма подтверждения пока недоступна.</p>
+      </div>
+    </section>
+
+    <footer class="panel closing" aria-labelledby="closing-title">
+      <img class="panel-photo" src="assets/closing.webp" width="390" height="408" alt="" decoding="async">
+      <div class="closing-copy" data-reveal>
+        <h2 id="closing-title" class="display">до встречи!</h2>
+        <p>Спасибо, что будете рядом<br>в этот важный для меня день</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
