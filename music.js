@@ -5,10 +5,19 @@ function attachMusic(player) {
   const volumeButton = player.querySelector('.music-volume');
   const startTime = Number(audio.dataset.start);
   const storageKey = 'maryam-music';
-  const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel(storageKey) : null;
+  const activationEvents = ['click', 'touchend', 'keydown'];
+  let channel;
+  let pausedByUser = Boolean(preferences().pausedByUser);
   let started = false;
   let unavailable = false;
   let pending = false;
+  let playRequest = 0;
+
+  try {
+    if (typeof BroadcastChannel === 'function') channel = new BroadcastChannel(storageKey);
+  } catch {
+    // Some embedded browsers restrict communication between tabs.
+  }
 
   function preferences() {
     try {
@@ -26,38 +35,90 @@ function attachMusic(player) {
     }
   }
 
+  function isPlaying() {
+    return !pending && !audio.paused && !audio.ended;
+  }
+
   function showState() {
-    const playing = !audio.paused && !audio.ended && !pending;
+    const playing = isPlaying();
     player.dataset.playing = String(playing);
     player.dataset.muted = String(audio.muted);
-    if (unavailable) caption.textContent = 'Музыка недоступна';
-    else if (playing) caption.textContent = 'Пауза';
+    if (playing) caption.textContent = 'Пауза';
     else if (pending) caption.textContent = 'Загрузка…';
+    else if (unavailable) caption.textContent = 'Повторить запуск';
     else caption.textContent = started ? 'Продолжить музыку' : 'Включить музыку';
-    playButton.disabled = unavailable;
     volumeButton.setAttribute('aria-pressed', String(audio.muted));
     const volumeLabel = audio.muted ? 'Включить звук' : 'Выключить звук';
     volumeButton.setAttribute('aria-label', volumeLabel);
     volumeButton.title = volumeLabel;
   }
 
-  async function play() {
-    if (unavailable || pending) return;
-    pending = true;
-    showState();
+  function seekToStart() {
     try {
-      if (!started || audio.ended) audio.currentTime = startTime;
-      await audio.play();
-    } catch (error) {
-      unavailable = Boolean(audio.error) || error.name === 'NotSupportedError';
-    } finally {
-      pending = false;
-      showState();
+      if (audio.currentTime !== startTime) audio.currentTime = startTime;
+    } catch {
+      // Some browsers only accept seeking after the metadata has loaded.
     }
   }
 
+  async function play() {
+    const request = ++playRequest;
+    if (audio.error) {
+      started = false;
+      audio.load();
+    }
+    unavailable = false;
+    pending = true;
+    showState();
+    try {
+      if (!started || audio.ended) seekToStart();
+      await audio.play();
+    } catch (error) {
+      if (request === playRequest) {
+        unavailable = Boolean(audio.error) || error.name === 'NotSupportedError';
+      }
+    } finally {
+      if (request === playRequest) {
+        pending = false;
+        showState();
+      }
+    }
+  }
+
+  function pause() {
+    playRequest++;
+    pending = false;
+    audio.pause();
+    showState();
+  }
+
+  function playOnInteraction(event) {
+    if (event.composedPath().includes(player) || event.repeat || isPlaying()) return;
+    void play();
+  }
+
+  function stopListeningForInteraction() {
+    for (const type of activationEvents) {
+      document.removeEventListener(type, playOnInteraction, true);
+    }
+  }
+
+  function startAutomatically() {
+    if (pausedByUser) return;
+    for (const type of activationEvents) {
+      document.addEventListener(type, playOnInteraction, { capture: true, passive: true });
+    }
+    void play();
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (!started && !audio.seeking) seekToStart();
+  });
   audio.addEventListener('playing', () => {
+    if (audio.paused) return;
     started = true;
+    pending = false;
+    stopListeningForInteraction();
     channel?.postMessage('playing');
     showState();
   });
@@ -73,17 +134,18 @@ function attachMusic(player) {
   });
   audio.addEventListener('volumechange', showState);
   channel?.addEventListener('message', ({ data }) => {
-    if (data === 'playing' && !audio.paused) audio.pause();
+    if (data === 'playing' && !audio.paused) pause();
   });
 
   playButton.addEventListener('click', () => {
-    if (pending || !audio.paused) {
-      remember({ paused: true });
-      audio.pause();
-      return;
+    pausedByUser = isPlaying();
+    remember({ pausedByUser });
+    if (pausedByUser) {
+      stopListeningForInteraction();
+      pause();
+    } else {
+      void play();
     }
-    remember({ paused: false });
-    void play();
   });
   volumeButton.addEventListener('click', () => {
     audio.muted = !audio.muted;
@@ -91,19 +153,18 @@ function attachMusic(player) {
     showState();
   });
 
-  window.addEventListener('pagehide', () => audio.pause());
+  window.addEventListener('pagehide', () => {
+    stopListeningForInteraction();
+    pause();
+  });
   window.addEventListener('pageshow', event => {
-    if (!event.persisted) return;
-    const stored = preferences();
-    audio.muted = Boolean(stored.muted);
-    if (!stored.paused) void play();
+    if (event.persisted) startAutomatically();
   });
   player.hidden = false;
   audio.volume = 0.75;
-  const stored = preferences();
-  audio.muted = Boolean(stored.muted);
+  audio.muted = Boolean(preferences().muted);
   showState();
-  if (!stored.paused) void play();
+  startAutomatically();
 }
 
 attachMusic(document.querySelector('.music'));

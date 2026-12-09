@@ -127,26 +127,27 @@ img { display: block; }
   top: calc(50% - 71 * var(--u));
   inset-inline: 0;
   margin-inline: auto;
-  width: calc(335 * var(--u));
-  height: calc(156 * var(--u));
-  font-size: calc(22.5 * var(--u));
+  width: max-content;
   font-weight: 400;
-  line-height: calc(49.365 * var(--u));
-  letter-spacing: calc(-1.35 * var(--u));
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.hero-title span { position: absolute; }
-.hero-the, .hero-birthday { color: var(--text-accent-secondary); letter-spacing: inherit; }
-.hero-the { top: 0; left: 0; }
-.hero-name {
-  top: calc(38 * var(--u));
-  left: 0;
-  font-size: calc(82 * var(--u));
-  line-height: calc(82 * var(--u));
+.hero-date {
+  display: grid;
+  font-size: calc(24 * var(--u));
+  line-height: calc(44 * var(--u));
 }
-.hero-birthday { top: calc(107 * var(--u)); left: calc(244 * var(--u)); }
+.hero-day { justify-self: start; }
+.hero-month {
+  justify-self: center;
+  margin-block-start: calc(-5 * var(--u));
+  font-size: calc(82 * var(--u));
+  line-height: 1;
+}
+.hero-year {
+  justify-self: end;
+  margin-block-start: calc(-10 * var(--u));
+}
 
 .greeting {
   padding-block: calc(45 * var(--u));
