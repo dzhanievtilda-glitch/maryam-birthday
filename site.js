@@ -36,7 +36,9 @@ if ('IntersectionObserver' in window) {
     }
   }, { threshold: .12 });
 
-  document.querySelector('.timeline').classList.add('is-animated');
+  for (const section of document.querySelectorAll('.greeting, .timeline')) {
+    section.classList.add('is-animated');
+  }
   for (const element of document.querySelectorAll('[data-reveal], .programme .panel-photo, .closing .panel-photo')) {
     observer.observe(element);
   }
