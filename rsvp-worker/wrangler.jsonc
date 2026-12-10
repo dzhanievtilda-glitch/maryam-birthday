@@ -1,0 +1,15 @@
+{
+  "name": "maryam-birthday-rsvp",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-06-01",
+  "vars": {
+    "SITE_ORIGIN": "https://dzhanievtilda-glitch.github.io"
+  },
+  "ratelimits": [
+    {
+      "name": "RSVP_LIMITER",
+      "namespace_id": "260122",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ]
+}

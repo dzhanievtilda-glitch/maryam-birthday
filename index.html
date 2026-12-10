@@ -9,21 +9,17 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/lithium.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="assets/miama-nueva.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
   <script src="site.js?v=3" type="module"></script>
   <script src="music.js?v=2" type="module"></script>
+  <script src="rsvp.js" type="module"></script>
 </head>
 <body>
   <main class="invitation">
     <header class="panel hero">
       <img class="panel-photo hero-photo" src="assets/hero.webp?v=2" width="390" height="844" alt="" fetchpriority="high">
-      <span class="birthday-badge" aria-hidden="true"></span>
-      <h1 class="hero-title" lang="en" aria-label="22 December 2026">
-        <time class="hero-date" datetime="2026-12-22">
-          <span class="hero-day script">22nd</span>
-          <span class="hero-month display">DECEMBER</span>
-          <span class="hero-year script">’26</span>
-        </time>
+      <h1 class="hero-title display" aria-label="22 декабря 2026 года">
+        <time datetime="2026-12-22">22/12/26</time>
       </h1>
     </header>
 
@@ -110,10 +106,10 @@
         </h2>
         <p>Сообщите, сможете ли вы разделить<br>этот вечер со мной</p>
       </div>
-      <div id="guest-form">
+      <form id="guest-form" method="post" data-endpoint="">
         <div class="name-field">
           <label for="guest-name">Имя и фамилия</label>
-          <input id="guest-name" name="name" autocomplete="name" maxlength="100" disabled>
+          <input id="guest-name" name="name" autocomplete="name" maxlength="100" required disabled>
         </div>
         <fieldset class="attendance" disabled>
           <legend>Сможете ли вы присутствовать?</legend>
@@ -128,9 +124,9 @@
             </label>
           </div>
         </fieldset>
-        <button type="button" class="display submit" disabled>отправить</button>
-        <p class="rsvp-status">Форма подтверждения пока недоступна.</p>
-      </div>
+        <button type="submit" class="display submit" disabled>отправить</button>
+        <p class="rsvp-status" role="status">Форма подтверждения пока недоступна.</p>
+      </form>
     </section>
 
     <footer class="panel closing" aria-labelledby="closing-title">

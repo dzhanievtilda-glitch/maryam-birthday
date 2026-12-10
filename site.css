@@ -110,43 +110,16 @@ img { display: block; }
   height: clamp(calc(640 * var(--u)), 100svh, calc(844 * var(--u)));
   color: var(--accent);
 }
-.birthday-badge {
-  position: absolute;
-  top: calc(70 * var(--u));
-  inset-inline: 0;
-  margin-inline: auto;
-  width: calc(116 * var(--u));
-  height: calc(39 * var(--u));
-  background: var(--accent);
-  -webkit-mask: url("assets/badge.webp") center / contain no-repeat;
-  mask: url("assets/badge.webp") center / contain no-repeat;
-}
-
 .hero-title {
   position: absolute;
-  top: calc(50% - 71 * var(--u));
+  top: 50%;
   inset-inline: 0;
   margin-inline: auto;
   width: max-content;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.hero-date {
-  display: grid;
-  font-size: calc(24 * var(--u));
-  line-height: calc(44 * var(--u));
-}
-.hero-day { justify-self: start; }
-.hero-month {
-  justify-self: center;
-  margin-block-start: calc(-5 * var(--u));
-  font-size: calc(82 * var(--u));
+  font-size: calc(96 * var(--u));
   line-height: 1;
-}
-.hero-year {
-  justify-self: end;
-  margin-block-start: calc(-10 * var(--u));
+  transform: translateY(-50%);
+  white-space: nowrap;
 }
 
 .greeting {
@@ -310,6 +283,7 @@ img { display: block; }
 .attendance legend { padding: 0; }
 .attendance-options { display: flex; flex-wrap: wrap; gap: calc(5 * var(--u)); margin-top: calc(5 * var(--u)); }
 .attendance-option { position: relative; }
+#guest-form[data-endpoint]:not([data-endpoint=""]) .attendance-option { cursor: pointer; }
 .attendance-option input {
   position: absolute;
   width: 1px;
@@ -445,7 +419,6 @@ img { display: block; }
     animation: music-meter var(--beat, .72s) ease-in-out infinite alternate;
   }
   .hero-photo { animation: scene-settle 1.25s cubic-bezier(.16,.74,.23,1) both; }
-  .birthday-badge { animation: reveal .7s .1s both; }
   .hero-title { animation: hero-title-entrance .95s .16s cubic-bezier(.18,.62,.26,1) both; }
   [data-reveal]:not(.timeline-item).is-revealed { animation: reveal .68s cubic-bezier(.19,.76,.23,1) both; }
   .greeting.is-animated [data-reveal] { opacity: 0; }
