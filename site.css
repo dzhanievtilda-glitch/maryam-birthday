@@ -94,7 +94,7 @@ img { display: block; }
   font-size: calc(32 * var(--u));
   line-height: calc(32 * var(--u));
 }
-.programme .section-title, .rsvp .section-title { --script-gap: 1; }
+.programme .section-title, .rsvp .section-title, .place .section-title { --script-gap: 1; }
 
 .panel-photo {
   position: absolute;
@@ -131,6 +131,8 @@ img { display: block; }
 .greeting-text,
 .countdown .section-title,
 .programme-content,
+.place-copy,
+.map-card,
 .rsvp-copy,
 #guest-form {
   width: var(--content-width);
@@ -249,6 +251,56 @@ img { display: block; }
   letter-spacing: calc(-.72 * var(--u));
 }
 
+.place {
+  padding-block: calc(48 * var(--u)) calc(58 * var(--u));
+  background:
+    radial-gradient(125% 95% at 50% 0%, #061426 0%, var(--night) 52%, #00040c 100%);
+  text-align: center;
+}
+.place .section-title { color: var(--accent); }
+.place-copy p { margin-top: calc(18 * var(--u)); }
+.place-name {
+  margin-top: calc(14 * var(--u));
+  font-size: calc(35 * var(--u));
+  line-height: 1;
+  color: var(--accent);
+}
+.place-address {
+  margin-top: calc(18 * var(--u));
+  font-style: normal;
+  line-height: 1.55;
+}
+.map-card {
+  margin-top: calc(30 * var(--u));
+  overflow: hidden;
+  border: 1px solid rgb(var(--accent-rgb) / 16%);
+  border-radius: calc(16 * var(--u));
+  background: #ffffff08;
+  box-shadow: 0 calc(20 * var(--u)) calc(44 * var(--u)) #00000066;
+}
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: calc(218 * var(--u));
+  min-height: 170px;
+  border: 0;
+  background: #0a1018;
+}
+.map-link {
+  display: block;
+  padding: calc(13 * var(--u));
+  border-top: 1px solid rgb(var(--accent-rgb) / 14%);
+  color: var(--accent);
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color .22s ease, color .22s ease;
+}
+.map-link::after { content: "\2197"; margin-left: .55em; }
+@media (hover: hover) {
+  .map-link:hover { background: var(--accent); color: var(--ink); }
+}
+
 .rsvp {
   min-height: calc(444 * var(--u));
   padding-block: calc(45 * var(--u)) calc(10 * var(--u));
@@ -342,6 +394,8 @@ img { display: block; }
 
 .clock-unit > :last-child,
 .timeline-content p,
+.place-lead,
+.place-address,
 .rsvp-copy p,
 .name-field label,
 .attendance legend,

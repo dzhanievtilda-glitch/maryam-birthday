@@ -9,10 +9,10 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/lithium.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="assets/miama-nueva.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
   <script src="site.js?v=3" type="module"></script>
   <script src="music.js?v=2" type="module"></script>
-  <script src="rsvp.js" type="module"></script>
+  <script src="rsvp.js?v=2" type="module"></script>
 </head>
 <body>
   <main class="invitation">
@@ -98,6 +98,31 @@
       </div>
     </section>
 
+    <section class="panel place" aria-labelledby="place-title">
+      <div class="place-copy" data-reveal>
+        <h2 id="place-title" class="display section-title">
+          <span>место</span>
+          <span class="script">встречи</span>
+        </h2>
+        <p class="place-lead">Праздник пройдёт в ресторане</p>
+        <p class="place-name display">MUZAIN HALL</p>
+        <address class="place-address">
+          Ташкент, ул. Мактумкули 45<br>
+          в отеле Узбекистан
+        </address>
+      </div>
+      <div class="map-card" data-reveal>
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?theme=dark&amp;lang=ru_RU&amp;z=17&amp;text=Muzain%20Hall%2C%20%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D0%BA%D1%82%D1%83%D0%BC%D0%BA%D1%83%D0%BB%D0%B8%2045"
+          title="MUZAIN HALL на карте — Ташкент, ул. Мактумкули 45"
+          loading="lazy"
+          allowfullscreen></iframe>
+        <a class="map-link display" href="https://yandex.ru/maps/?text=Muzain%20Hall%2C%20%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D0%BA%D1%82%D1%83%D0%BC%D0%BA%D1%83%D0%BB%D0%B8%2045" target="_blank" rel="noopener">
+          открыть в картах
+        </a>
+      </div>
+    </section>
+
     <section class="panel rsvp" aria-labelledby="rsvp-title">
       <div class="rsvp-copy" data-reveal>
         <h2 id="rsvp-title" class="display section-title">
@@ -106,12 +131,12 @@
         </h2>
         <p>Сообщите, сможете ли вы разделить<br>этот вечер со мной</p>
       </div>
-      <form id="guest-form" method="post" data-endpoint="">
+      <form id="guest-form" method="post" data-endpoint="https://maryam-birthday-rsvp.comeback-tma.workers.dev/rsvp">
         <div class="name-field">
           <label for="guest-name">Имя и фамилия</label>
-          <input id="guest-name" name="name" autocomplete="name" maxlength="100" required disabled>
+          <input id="guest-name" name="name" autocomplete="name" maxlength="100" required>
         </div>
-        <fieldset class="attendance" disabled>
+        <fieldset class="attendance">
           <legend>Сможете ли вы присутствовать?</legend>
           <div class="attendance-options">
             <label class="attendance-option">
@@ -124,8 +149,8 @@
             </label>
           </div>
         </fieldset>
-        <button type="submit" class="display submit" disabled>отправить</button>
-        <p class="rsvp-status" role="status">Форма подтверждения пока недоступна.</p>
+        <button type="submit" class="display submit">отправить</button>
+        <p class="rsvp-status" role="status"></p>
       </form>
     </section>
 
